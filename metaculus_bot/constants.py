@@ -589,7 +589,10 @@ FREE_PROVIDER_KEY_ENVS: dict[str, str] = {
 # available and each slot falls back through all the rest. Cerebras answered "Payment required" on
 # every call from 2026-10-27, so gpt-oss is served from Groq (13 of 19 tournament calls answered,
 # 2026-10-27..11-03, the rest too large or rate limited) and Cerebras waits at the end in case its
-# free tier returns. Gemini's free tier allows 20 requests a day per model.
+# free tier returns. Gemini's free tier allows 20 requests a day per model, so the older Flash
+# models add their own daily quota: on 2026-11-30 the MiniBench lane's two Geminis ran dry overnight
+# and 15 of its questions closed unforecast. Groq Qwen cannot take a forecaster prompt (its input
+# limit is 7,000 tokens a minute; prompts run 8k-12k), so it stays near the end.
 FREE_TIER_FORECASTER_MODELS: tuple[str, ...] = (
     "gemini/gemini-3.8-flash",
     "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -598,6 +601,8 @@ FREE_TIER_FORECASTER_MODELS: tuple[str, ...] = (
     "gemini/gemini-3.7-flash",
     "mistral/mistral-medium-latest",
     "gemini/gemini-3.6-flash",
+    "gemini/gemini-3.5-flash",
+    "gemini/gemini-3-flash-preview",
     "groq/qwen/qwen3.8-27b",
     "cerebras/gpt-oss-120b",
     "cerebras/qwen-3.8-27b",

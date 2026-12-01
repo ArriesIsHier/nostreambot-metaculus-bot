@@ -186,3 +186,13 @@ reason = "pillow 12.3.0 (CVSS 9.2); fix 13.0.0 unreachable while streamlit 1.62.
 [[IgnoredVulns]]
 id = "GHSA-xvh5-g6gv-559v"
 reason = "pillow 12.3.0 (CVSS 8.8); fix 13.0.0 unreachable while streamlit 1.62.0 and forecasting-tools 0.2.92 cap pillow <13. Not reached: untrusted images are decoded only by agentic gap-fill v2, which is off in this fork"
+
+# 2026-12-01: dnspython 2.9.2, soupsieve 4.1.3 (reached only through beautifulsoup4's CSS
+# selectors, which our code never calls) and tornado 6.6.1 clear theirs; pillow's two new
+# advisories share the <13 cap and the gap-fill-v2-only reach of the 41 above.
+[[IgnoredVulns]]
+id = "GHSA-wqgw-9xfh-qf2g"
+reason = "pillow 12.3.0; fix 13.0.0 unreachable while streamlit 1.62.0 and forecasting-tools 0.2.92 cap pillow <13. Not reached: untrusted images are decoded only by agentic gap-fill v2, which is off in this fork"
+[[IgnoredVulns]]
+id = "GHSA-xcvg-w56q-r89m"
+reason = "pillow 12.3.0; fix 13.0.0 unreachable while streamlit 1.62.0 and forecasting-tools 0.2.92 cap pillow <13. Not reached: untrusted images are decoded only by agentic gap-fill v2, which is off in this fork"
