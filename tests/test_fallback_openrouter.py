@@ -1844,7 +1844,7 @@ class TestFreeTierMode:
         assert [free_forecaster_chain(slot)[:2] for slot in range(3)] == [
             ["gemini/gemini-3.8-flash", "gemini/gemini-3.7-flash"],
             ["openrouter/nvidia/nemotron-3-ultra-550b-a55b:free", "gemini/gemini-3.6-flash"],
-            ["groq/openai/gpt-oss-120b", "groq/qwen/qwen3.8-27b"],
+            ["groq/openai/gpt-oss-120b", "gemini/gemini-3.5-flash"],
         ]
 
     def test_cerebras_waits_behind_every_other_model(self, monkeypatch):
@@ -1875,10 +1875,22 @@ class TestFreeTierMode:
         assert [chain[0] for chain in chains] == [
             "gemini/gemini-3.7-flash",
             "gemini/gemini-3.6-flash",
-            "groq/qwen/qwen3.8-27b",
+            "gemini/gemini-3.5-flash",
         ]
         for chain in [*chains, available_free_models(FREE_UTILITY_CHAIN)]:
             assert not FREE_TIER_PRIMARY_ONLY_MODELS & set(chain), chain
+
+    def test_the_secondary_lane_reaches_every_gemini_flash_quota_before_groq_qwen(self, monkeypatch):
+        """Each Gemini model has its own 20-a-day quota; Groq Qwen cannot take a forecaster prompt."""
+        from metaculus_bot.constants import FREE_TIER_FORECASTER_MODELS
+        from metaculus_bot.fallback_openrouter import available_free_models
+
+        self._keys(monkeypatch, "GEMINI_API_KEY", "CEREBRAS_API_KEY", "GROQ_API_KEY", "OPENROUTER_FREE_KEY")
+        monkeypatch.setenv("FREE_TIER_LANE", "secondary")
+        models = available_free_models(FREE_TIER_FORECASTER_MODELS)
+        gemini = [i for i, model in enumerate(models) if model.startswith("gemini/")]
+        assert len(gemini) >= 4
+        assert max(gemini) < models.index("groq/qwen/qwen3.8-27b")
 
     def test_the_primary_lane_keeps_the_tournament_heads(self, monkeypatch):
         from metaculus_bot.fallback_openrouter import free_forecaster_chain
