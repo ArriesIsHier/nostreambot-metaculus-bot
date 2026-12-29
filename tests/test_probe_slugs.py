@@ -81,7 +81,9 @@ class TestCandidates:
         assert "fall-aib-2026" in slugs
         assert "winter-futureeval-2027" in slugs
         assert "metaculus-cup-winter-2027" in slugs
-        assert "spring-futureeval-2027" not in slugs
+        # Two seasons ahead stays out; spring-futureeval-2027 itself rides in as the configured slug.
+        assert "futureeval-spring-2027" not in slugs
+        assert "spring-aib-2027" not in slugs
 
     def test_extra_slugs_ride_along_and_the_lookahead_is_adjustable(self):
         slugs = candidate_slugs(date(2026, 9, 12), seasons_ahead=2, extra=["market-pulse-26q2"])

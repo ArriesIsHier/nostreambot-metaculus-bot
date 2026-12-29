@@ -20,8 +20,11 @@ from metaculus_bot.time_utils import _as_utc
 # TOURNAMENT IDs - UPDATE THESE EACH QUARTER/SEASON
 # =============================================================================
 # The end date is the project's forecasting_end_date. Receipt: docs/constants.md "TOURNAMENT_ID".
-TOURNAMENT_ID: str = "fall-futureeval-2026"  # Fall 2026 FutureEval Bot Tournament (project ID: 33121)
-TOURNAMENT_END_DATE: str = "2027-01-06"  # forecasting_end_date on project 33121 (API-verified 2026-09-06)
+TOURNAMENT_ID: str = "spring-futureeval-2027"  # Spring 2027 FutureEval Bot Tournament (project ID: 33232)
+# Fork (ArriesIsHier): an upper bound, not the API value. No Metaculus token reaches this fork's
+# maintenance sessions, and the announcement gives only the Jan 25 opening; Spring 2026 ran Jan 7 to
+# Apr 15. A late bound only delays the past-end warning, an early one would fail runs mid-season.
+TOURNAMENT_END_DATE: str = "2027-05-31"
 TOURNAMENT_HARD_STOP_WEEKS: int = 2  # ~2 weeks of wiggle room past close before erroring
 
 # The undated `metaculus-cup` slug now answers HTTP 400. Receipt: docs/constants.md "METACULUS_CUP_ID".
