@@ -196,3 +196,28 @@ reason = "pillow 12.3.0; fix 13.0.0 unreachable while streamlit 1.62.0 and forec
 [[IgnoredVulns]]
 id = "GHSA-xcvg-w56q-r89m"
 reason = "pillow 12.3.0; fix 13.0.0 unreachable while streamlit 1.62.0 and forecasting-tools 0.2.92 cap pillow <13. Not reached: untrusted images are decoded only by agentic gap-fill v2, which is off in this fork"
+
+# 2026-12-29: filelock 4.7.0 and lxml-html-clean 0.4.8 clear theirs. Waived below: litellm's semantic-cache
+# advisory, pillow's ImageMath one, pypdf's CMap one (fix only in the breaking 7.x line) and orjson's four
+# (no fixed release; reached only through the unused asknews SDK).
+[[IgnoredVulns]]
+id = "GHSA-237m-2qxv-ww7c"
+reason = "litellm 1.98.0 semantic cache can return cross-tenant responses (CVSS 8.7); fix 1.101.0. Not reached: we use no litellm cache, semantic or otherwise, and never run its proxy"
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+reason = "pillow 12.3.0 ImageMath integer division hardware exception (CVSS 5.7); no fixed release. Not reached: our code never calls PIL.ImageMath"
+[[IgnoredVulns]]
+id = "GHSA-vxwm-8m4v-3m2w"
+reason = "pypdf 6.21.4 excessive memory through crafted CMap entries (CVSS 8.7); the fix is only in the 7.x line, whose API breaks 58 of our PDF tests. http_fetch's byte cap and the fetch wall clock bound a pathological parse"
+[[IgnoredVulns]]
+id = "GHSA-x24x-6cph-g679"
+reason = "orjson 3.12.0; no fixed release (3.13.0 is affected too). Not reached: orjson arrives only through asknews, whose provider needs ASKNEWS keys this fork does not set, and our code never imports orjson"
+[[IgnoredVulns]]
+id = "GHSA-8w9h-qcf8-jg86"
+reason = "orjson 3.12.0; no fixed release (3.13.0 is affected too). Not reached: orjson arrives only through asknews, whose provider needs ASKNEWS keys this fork does not set, and our code never imports orjson"
+[[IgnoredVulns]]
+id = "GHSA-gxwc-9pfr-x84p"
+reason = "orjson 3.12.0; no fixed release (3.13.0 is affected too). Not reached: orjson arrives only through asknews, whose provider needs ASKNEWS keys this fork does not set, and our code never imports orjson"
+[[IgnoredVulns]]
+id = "GHSA-xx49-6mph-j9xm"
+reason = "orjson 3.12.0; no fixed release (3.13.0 is affected too). Not reached: orjson arrives only through asknews, whose provider needs ASKNEWS keys this fork does not set, and our code never imports orjson"

@@ -4,7 +4,8 @@ This is [ArriesIsHier](https://github.com/ArriesIsHier)'s fork of
 [No-Stream/nostreambot-metaculus-bot](https://github.com/No-Stream/nostreambot-metaculus-bot)
 (MIT licensed). All of the forecasting pipeline is No-Stream's work; credit for the bot, its
 research stack and its Summer 2026 result (15th of 277) belongs to them. This fork enters the
-**Fall 2026 FutureEval Bot Tournament** (`fall-futureeval-2026`) as an independent bot.
+**Spring 2027 FutureEval Bot Tournament** (`spring-futureeval-2027`, questions from 2027-01-25) as
+an independent bot, after running the whole of Fall 2026 (`fall-futureeval-2026`) on free tiers.
 
 ### What this fork changes
 

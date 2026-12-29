@@ -41,6 +41,13 @@ Fall 2026 was published as project 33121 on 2026-09-04. The object was read dire
 bots_only. So `TOURNAMENT_ID` is `fall-futureeval-2026` (project id 33121) and
 `TOURNAMENT_END_DATE` is 2027-01-06, API-verified 2026-09-06.
 
+Fork (ArriesIsHier), 2026-12-29: Spring 2027 is `spring-futureeval-2027`, project 33232, per
+Metaculus' own template (metac-bot-template commit 0d230c3, "Point tournament mode at the Spring
+2027 project directly"). Metaculus' PR 5533 says its questions start opening on 2027-01-25, and
+that Fall 2026 adds no new questions. The project object was not read (no token here), so
+`TOURNAMENT_END_DATE` holds a deliberately late bound, 2027-05-31, until someone with a token reads
+its `forecasting_end_date`.
+
 `TOURNAMENT_HARD_STOP_WEEKS` is two weeks of wiggle room past the end date before
 `check_tournament_dates` stops warning and raises.
 
